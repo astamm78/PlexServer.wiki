@@ -198,3 +198,15 @@ You should see lots of directories and files, just as you arranged them on your 
 Our next step involves enabling access to the files for any user. As our server will be in our home we shall enable access to all of the content for all of the users. Typically this is not the done thing for big servers in production but for our server this is fine. So to enable access we need to type
  
     sudo chmod 777 -R /mnt/library  
+
+## Optional: Install Handbrake
+
+A recent (stable) HandBrake version for ARMv7 with NEON support. It's a great video converter and ripper. On the RPi3 it can convert a SD video faster than real time (ca. 28 FPS).
+
+To install it:
+
+    sudo apt-get update
+    sudo apt-get upgrade
+    sudo apt-get install gdebi-core
+    wget http://steinerdatenbank.de/software/ghb_0.10.5-1_armhf.deb
+    sudo gdebi ghb_0.10.5-1_armhf.deb
