@@ -214,3 +214,51 @@ To install it:
     sudo apt-get install gdebi-core
     wget http://steinerdatenbank.de/software/ghb_0.10.5-1_armhf.deb
     sudo gdebi ghb_0.10.5-1_armhf.deb
+
+## Make HFS+ HD read/write
+
+Install hfs+ utils for Ubuntu
+
+    sudo apt-get install hfsplus hfsutils hfsprogs
+
+Connect HD to Mac and disable journaling:
+
+    sudo diskutil disableJournal volumeName
+
+Reboot Pi with HD attached and run
+
+    sudo fsck.hfsplus /dev/sda2
+
+And reboot the system
+
+    sudo reboot
+
+## Increase Swap size
+
+We will change the configuration in the file */etc/dphys-swapfile *:
+
+    sudo nano /etc/dphys-swapfile
+
+The default value in Raspbian is:
+
+    CONF_SWAPSIZE=100
+
+We will need to change this to:
+
+    CONF_SWAPSIZE=1024
+
+Then you will need to stop and start the service that manages the swapfile own Rasbian:
+
+    sudo /etc/init.d/dphys-swapfile stop
+    sudo /etc/init.d/dphys-swapfile start
+
+You can then verify the amount of memory + swap by issuing the following command:
+
+    free -m
+
+The output should look like:
+
+    total     used     free   shared  buffers   cached
+    Mem:           435       56      379        0        3       16
+    -/+ buffers/cache:       35      399
+    Swap:         1023        0     1023
