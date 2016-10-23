@@ -22,7 +22,7 @@ Finally, you can eject the card.
 
 ## Pi Settings
 
-From here, boot up the Raspberry Pi, and configure the settings to your liking.
+From here, boot up the Raspberry Pi, expand filesystem to fill SD card and configure the settings to your liking.
 
 ## Lock IP
 
